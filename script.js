@@ -28,6 +28,7 @@ function initApp() {
     <div class="nav-actions">
         <a href="cart.html" class="nav-icon-btn" title="Cart" style="text-decoration:none;">🛒<span class="cart-badge" id="cartBadge">${cart.length}</span></a>
         <button class="nav-icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
+        <button class="nav-icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" title="Menu">☰</button>
     </div>`;
     
     const nav = document.createElement('nav');
@@ -88,6 +89,13 @@ function toggleTheme() {
     theme = theme === 'light' ? 'dark' : 'light';
     localStorage.setItem('bh_theme', theme);
     document.body.classList.toggle('dark-roast', theme === 'dark');
+}
+
+function toggleMobileMenu() {
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks) {
+        navLinks.classList.toggle('active');
+    }
 }
 
 function updateCartBadge() {

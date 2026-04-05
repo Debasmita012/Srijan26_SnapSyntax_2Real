@@ -222,3 +222,71 @@ footer { background: var(--coffee-dark); color: var(--cream); padding: 80px; mar
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ════════════════════════════
+   RESPONSIVE DESIGN (MOBILE)
+════════════════════════════ */
+@media (min-width: 769px) {
+    .mobile-menu-btn { display: none !important; }
+}
+
+@media (max-width: 768px) {
+    /* Padding Reductions */
+    nav { padding: 15px 20px; }
+    nav.scrolled { padding: 12px 20px; }
+    .page-hero { padding: 130px 20px 60px; min-height: auto; }
+    .section { padding: 60px 20px; }
+    .menu-grid { padding: 40px 20px; }
+    footer { padding: 60px 20px; }
+    
+    /* Typography Overrides */
+    .nav-logo { font-size: 2.2rem; }
+    .hero-title { font-size: clamp(2.5rem, 12vw, 3.8rem) !important; }
+    .hero-desc { font-size: 1rem; margin-bottom: 25px; }
+    .section-title { font-size: 2.2rem; margin-bottom: 30px; }
+    
+    /* Mobile Menu Drawer */
+    .mobile-menu-btn { 
+        display: flex; 
+        z-index: 1001; 
+        border: 2px solid var(--coffee);
+        color: var(--coffee-dark);
+    }
+    .nav-links {
+        position: fixed; 
+        top: 0; 
+        right: -100%; 
+        width: 70%; 
+        max-width: 300px; 
+        height: 100vh;
+        background: var(--cream); 
+        flex-direction: column; 
+        padding: 100px 30px 30px;
+        box-shadow: -5px 0 20px var(--shadow); 
+        transition: right 0.4s ease;
+        z-index: 999; 
+        margin: 0;
+        gap: 30px;
+    }
+    body.dark-roast .nav-links { background: var(--cream-light); }
+    .nav-links.active { right: 0; }
+    .nav-links a { font-size: 1.2rem; }
+    
+    /* Grid Adjustments for narrow screens */
+    .card-grid { grid-template-columns: 1fr; gap: 20px; }
+    .menu-grid { grid-template-columns: 1fr; gap: 20px; }
+    
+    /* Hero Buttons stacked */
+    .hero-content > div[style*="display:flex"] { flex-direction: column; gap: 15px !important; }
+    .hero-content > div[style*="display:flex"] a { width: 100%; text-align: center; box-sizing: border-box; }
+    
+    /* Tokens center wrap */
+    .section > div[style*="display:flex"] { justify-content: center; }
+}
+
+@media (max-width: 400px) {
+    .section { padding: 50px 15px; }
+    .menu-grid { padding: 30px 15px; }
+    .card { padding: 15px; }
+    .nav-icon-btn { width: 35px; height: 35px; font-size: 0.9rem; }
+}
+
