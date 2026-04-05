@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — BrewHaven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding-top: 100px; }
+        .receipt { max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; padding: 40px; box-shadow: 0 10px 40px var(--shadow); color: var(--coffee-dark);}
+        .receipt-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px dashed rgba(0,0,0,0.1); }
+        .receipt-total { display: flex; justify-content: space-between; padding: 20px 0; font-family: 'Playfair Display'; font-size: 1.5rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="section">
+    <h1 style="text-align:center; font-family:'Playfair Display'; font-size:3rem; color:var(--coffee-dark);">Your Order</h1>
+    <div class="receipt">
+        <h2 style="font-family:'Great Vibes'; font-size:2.5rem; text-align:center; color:var(--caramel); margin-bottom:20px;">BrewHaven</h2>
+        <div id="cartItemsContainer"></div>
+        <div class="receipt-total">
+            <span>Total</span>
+            <span id="cartTotalAmt">₹0</span>
+        </div>
+        
+        <div style="margin-top:30px; display:flex; gap:15px; justify-content:center;">
+            <button class="btn-secondary" style="color:var(--coffee); border-color:var(--coffee);" onclick="clearCart()">Clear Cart</button>
+            <button class="btn-primary" onclick="checkout()">Checkout Order →</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    function renderCart() {
+        const container = document.getElementById('cartItemsContainer');
+        const totalAmt = document.getElementById('cartTotalAmt');
+        
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="text-align:center; padding: 20px; color:var(--coffee-light);">Your cart is empty.</p>';
+            totalAmt.textContent = '₹0';
+            return;
+        }
+
+        let total = 0;
+        container.innerHTML = cart.map(item => {
+            total += item.price * item.qty;
+            return `
+                <div class="receipt-item">
+                    <div>
+                        <div style="font-weight:600;">${item.emoji} ${item.name}</div>
+                        <div style="font-size:0.8rem; color:var(--coffee-light); margin-top:5px;">Qty: ${item.qty}</div>
+                    </div>
+                    <div style="font-weight:600; color:var(--caramel);">₹${item.price * item.qty}</div>
+                </div>
+            `;
+        }).join('');
+        
+        totalAmt.textContent = '₹' + total;
+    }
+
+    function checkout() {
+        if(cart.length === 0) {
+            showToast("Cart is empty!");
+            return;
+        }
+        clearCart();
+        showToast("Order placed successfully! Brewing now ☕");
+        setTimeout(() => window.location.href = 'index.html', 2000);
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>

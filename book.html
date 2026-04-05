@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Table — BrewHaven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-hero" style="background-image: url('assets/cafe_interior.png'); display:flex; align-items:center;">
+    <div class="hero-content">
+        <h1 class="hero-title">Reserve Your Spot</h1>
+        <p class="hero-desc">Secure a warm table by the window for you and your loved ones.</p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="card" style="padding: 40px; border-radius:20px; max-width: 600px; margin: 0 auto;">
+        <div class="section-label">Reserve</div>
+        <h2 class="section-title" style="margin-bottom:25px; font-size:2rem;">Book a Table</h2>
+        <form onsubmit="event.preventDefault(); showToast('Your table is booked! See you soon. ☕'); this.reset();">
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-input" placeholder="Your Name" required>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <input type="time" class="form-input" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Guests</label>
+                <select class="form-input" required>
+                    <option value="1">1 Person</option>
+                    <option value="2" selected>2 People</option>
+                    <option value="3">3 People</option>
+                    <option value="4">4 People</option>
+                    <option value="5+">5+ People</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">Confirm Reservation</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

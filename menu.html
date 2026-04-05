@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu — BrewHaven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .menu-header-bar {
+        background: var(--coffee-dark); padding: 140px 80px 60px; text-align: center; color: var(--cream);
+    }
+    .menu-header-bar h1 {
+        font-family: 'Great Vibes', cursive; font-size: 4rem; margin-bottom: 10px; color: var(--gold);
+    }
+    </style>
+</head>
+<body>
+
+<div class="menu-header-bar">
+    <h1>The Chalkboard</h1>
+    <p>Hand-crafted drinks, fresh bakery items, and seasonal specials.</p>
+</div>
+
+<div class="section">
+    <div class="section-label">Hot Coffee</div>
+    <div class="menu-grid" id="coffeeMenu"></div>
+
+    <div class="section-label" style="margin-top: 50px;">Cold Drinks</div>
+    <div class="menu-grid" id="coldMenu"></div>
+
+    <div class="section-label" style="margin-top: 50px;">Bakery</div>
+    <div class="menu-grid" id="bakeryMenu"></div>
+    
+    <div class="section-label" style="margin-top: 50px;">Specials</div>
+    <div class="menu-grid" id="specialsMenu"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    function renderCategory(cat, containerId) {
+        const items = MENU.filter(item => item.cat === cat);
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map(item => `
+            <div class="menu-item">
+                <div class="menu-header">
+                    <div class="menu-name">${item.emoji} ${item.name}</div>
+                    <div class="menu-price">₹${item.price}</div>
+                </div>
+                <div class="menu-desc">${item.desc}</div>
+                <button class="btn-primary" style="padding: 8px 16px; font-size:0.75rem; margin-top: 15px; width: 100%; box-shadow:none;" onclick="addToCart(${item.id})">Add to Order</button>
+            </div>
+        `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCategory('coffee', 'coffeeMenu');
+        renderCategory('cold', 'coldMenu');
+        renderCategory('bakery', 'bakeryMenu');
+        renderCategory('specials', 'specialsMenu');
+    });
+</script>
+</body>
+</html>
